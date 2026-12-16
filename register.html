@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120b20">
+<meta name="description" content="Create your Impactra account.">
+<title>Create Account | Impactra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120b20;--panel:#211438;--purple:#7c3aed;--purple-dark:#5b21b6;--gold:#ffc857;--white:#fff;--border:rgba(190,160,230,.16);--shadow:0 24px 70px rgba(0,0,0,.28)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);line-height:1.6;min-height:100vh;-webkit-tap-highlight-color:transparent}
+body.no-scroll{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(255,200,87,.7);outline-offset:3px}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(18,11,32,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;letter-spacing:-.8px}
+.logo-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#ffc857,#f5a623);color:#241331;font-size:21px}
+.desktop-nav{display:flex;align-items:center;gap:25px}
+.desktop-nav a{color:#c8bdd9;font-size:12px;font-weight:650;transition:.2s}
+.desktop-nav a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:11px 17px;font-size:12px;font-weight:800;transition:.2s}
+.nav-login{background:var(--panel);border:1px solid var(--border);color:white}
+.nav-register{background:var(--gold);color:#25152e}
+.nav-register:hover{background:#ffda83}
+.menu-btn{display:none;width:43px;height:43px;border-radius:11px;background:var(--panel);color:white;border:1px solid var(--border);font-size:21px}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:199;opacity:0;visibility:hidden;transition:.25s}
+.drawer-overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:-330px;height:100%;width:300px;max-width:85%;background:#fff;color:#171123;z-index:200;padding:25px;transition:right .3s ease;box-shadow:-20px 0 60px rgba(0,0,0,.3);overflow-y:auto}
+.drawer.show{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.drawer-head b{font-size:19px}
+.drawer-close{border:0;background:#f1f0f5;width:36px;height:36px;border-radius:50%;font-size:17px}
+.drawer a{display:block;padding:14px;border-radius:10px;font-size:13px;font-weight:700;color:#30223e}
+.drawer a:hover{background:#f4f0fa}
+.wrap{position:relative;padding:55px 0 75px;overflow:hidden;isolation:isolate}
+.wrap::before,.wrap::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(110px);pointer-events:none;opacity:.16;z-index:-1}
+.wrap::before{background:#7c3aed;top:-180px;left:-180px}
+.wrap::after{background:#b7791f;right:-180px;bottom:-100px}
+.welcome-message{position:relative;z-index:1;max-width:570px;margin:0 auto 27px;text-align:center}
+.welcome-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid rgba(255,200,87,.25);background:rgba(255,200,87,.08);color:var(--gold);border-radius:30px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.welcome-message h1{font-size:clamp(25px,4vw,33px);line-height:1.25;letter-spacing:-1.1px;font-weight:850;margin-bottom:10px}
+.welcome-message h1 span{color:var(--gold)}
+.welcome-message p{color:#b8acc9;font-size:12px;line-height:1.8;max-width:440px;margin:auto}
+.auth-card{position:relative;z-index:1;background:#fff;color:#171123;border-radius:21px;padding:35px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8);max-width:620px;margin:auto}
+.card-heading{display:flex;align-items:center;gap:14px;padding-bottom:23px;border-bottom:1px solid #eeeaf3;margin-bottom:25px}
+.card-icon{width:49px;height:49px;display:grid;place-items:center;border-radius:14px;background:#f3eafa;color:#6d28d9;font-size:22px;flex-shrink:0}
+.card-heading h2{font-size:21px;letter-spacing:-.7px;font-weight:850;line-height:1.3}
+.card-heading p{color:#778094;font-size:11px;margin-top:4px}
+.form-section-title{display:flex;align-items:center;gap:10px;font-size:10px;color:#8053ad;text-transform:uppercase;font-weight:850;letter-spacing:1px;padding-bottom:12px;border-bottom:1px solid #eee9f3;margin-bottom:7px}
+.form-section-title span{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#f4edfb;color:#7135a6;font-size:11px}
+.field{margin-top:18px}
+.field label{display:block;margin-bottom:8px;color:#3e344c;font-size:10px;font-weight:800;letter-spacing:.35px}
+.field input,.field select{width:100%;min-height:47px;padding:13px 15px;border:1px solid #e1dce9;border-radius:10px;background:#fff;color:#171123;font-size:12px;transition:.2s}
+.field input::placeholder{color:#a7a0b2}
+.field input:hover,.field select:hover{border-color:#c7b4e4}
+.field input:focus,.field select:focus{border-color:#8b5cf6;outline:none;box-shadow:0 0 0 3px rgba(124,58,237,.09)}
+.field select{appearance:none;cursor:pointer;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23776b85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.password-hint{font-size:10px;color:#8b8495;margin-top:7px}
+.pkg-btn{width:100%;min-height:49px;display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border:1px solid #e1dce9;border-radius:10px;background:#fff;color:#171123;font-size:12px;text-align:left;transition:.2s}
+.pkg-btn:hover{border-color:#c7b4e4}
+.pkg-btn span{color:#a7a0b2}
+.pkg-btn.selected{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(124,58,237,.09)}
+.pkg-btn.selected span{color:#171123;font-weight:700}
+.pkg-list{display:none;margin-top:9px;border:1px solid #e1dce9;border-radius:12px;overflow:hidden;box-shadow:0 10px 25px rgba(30,15,50,.07)}
+.pkg-list.show{display:block}
+.pkg-option{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;text-align:left;border:0;background:#fff;border-bottom:1px solid #eee9f3;transition:.2s}
+.pkg-option:last-child{border-bottom:0}
+.pkg-option:hover,.pkg-option.active{background:#faf5ff}
+.pkg-option b{font-size:13px;color:#171123;display:block}
+.pkg-option small{display:block;font-size:10px;color:#777181;margin-top:4px}
+.pkg-option strong{font-size:14px;color:#5b21b6;white-space:nowrap}
+.pkg-tag{display:inline-block;font-size:8px;font-weight:900;padding:4px 7px;border-radius:50px;background:#fef3c7;color:#92400e;margin-left:5px;vertical-align:middle}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:21px;color:#6e6879;font-size:10px;line-height:1.8}
+.check input{margin-top:4px;accent-color:#7c3aed;flex-shrink:0;width:14px;height:14px}
+.check a{color:#6d28d9;font-weight:800}
+.check a:hover{text-decoration:underline}
+.btn{width:100%;border:0;border-radius:11px;padding:16px 20px;font-size:12px;font-weight:850;margin-top:23px;transition:.2s}
+.btn-purple{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:white;box-shadow:0 7px 18px rgba(109,40,217,.2)}
+.btn-purple:hover{background:linear-gradient(135deg,#6d28d9,#4c1d95);transform:translateY(-1px)}
+.msg{display:none;padding:12px 13px;border-radius:9px;font-size:11px;line-height:1.7;margin-top:15px}
+.msg.show{display:block}
+.msg.error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.msg.success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.divider{text-align:center;color:#a09aaa;font-size:10px;margin:23px 0;position:relative}
+.divider::before,.divider::after{content:"";position:absolute;top:50%;width:42%;height:1px;background:#ece8f0}
+.divider::before{left:0}
+.divider::after{right:0}
+.login-link{text-align:center;font-size:11px;color:#777181}
+.login-link a{color:#6d28d9;font-weight:850}
+.footer{background:#0c0715;border-top:1px solid var(--border);padding:28px 0 23px}
+.footer-bottom{border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:#81748e;font-size:10px}
+@media(max-width:900px){.desktop-nav{gap:15px}.desktop-nav a{font-size:11px}.nav-btn{padding:10px 13px}}
+@media(max-width:760px){.desktop-nav,.nav-actions{display:none}.menu-btn{display:block}.nav-inner{height:68px}.wrap{padding:42px 0 55px}}
+@media(max-width:520px){.container{width:calc(100% - 30px)}.welcome-message{margin-bottom:22px;padding:0 5px}.welcome-message h1{font-size:26px}.welcome-message p{font-size:11px}.auth-card{padding:26px 20px;border-radius:17px}.card-heading h2{font-size:19px}.row2{grid-template-columns:1fr;gap:0}.footer-bottom{flex-direction:column;text-align:center;gap:7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container nav-inner"><a href="index.html" class="logo"><span class="logo-mark">◈</span> Impactra</a><nav class="desktop-nav"><a href="index.html#programs">Programmes</a><a href="index.html#banking">Banking</a><a href="index.html#calculator">Calculator</a><a href="index.html#about">About</a><a href="index.html#faqSec">FAQs</a></nav><div class="nav-actions"><a href="login.html" class="nav-btn nav-login">Member Login</a><a href="register.html" class="nav-btn nav-register">Register →</a></div><button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleDrawer()">☰</button></div></header>
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+<aside class="drawer" id="drawer"><div class="drawer-head"><b>Impactra Menu</b><button class="drawer-close" onclick="closeDrawer()">✕</button></div><a href="index.html">→ Home</a><a href="index.html#programs">→ Programmes</a><a href="index.html#banking">→ Banking</a><a href="index.html#calculator">→ Impact Calculator</a><a href="index.html#about">→ About Impactra</a><a href="register.html">→ Create Account</a><a href="login.html">→ Member Login</a></aside>
+<main class="wrap"><div class="container">
+<div class="welcome-message"><span class="welcome-tag">◈ Welcome to Impactra</span><h1>We're Glad You're <span>Here.</span></h1><p>Take the first step by creating your account. Complete the registration details below to get started.</p></div>
+<section class="auth-card">
+<div class="card-heading"><div class="card-icon">◈</div><div><h2>Create Your Account</h2><p>Complete the details below to get started.</p></div></div>
+<form id="registerForm" onsubmit="submitRegister(event)">
+<div class="form-section-title"><span>01</span> Personal information</div>
+<div class="field"><label for="fullName">FULL NAME *</label><input id="fullName" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required></div>
+<div class="row2"><div class="field"><label for="username">USERNAME *</label><input id="username" name="username" type="text" placeholder="Choose a username" autocomplete="username" minlength="3" required></div><div class="field"><label for="phone">PHONE NUMBER *</label><input id="phone" name="phone" type="tel" placeholder="e.g. 0803 000 0000" autocomplete="tel" required></div></div>
+<div class="field"><label for="email">EMAIL ADDRESS *</label><input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required></div>
+<div class="field"><label for="state">STATE *</label><select id="state" name="state" required><option value="">Select your state</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select></div>
+<div class="field"><label for="pkgBtn">PREFERRED PACKAGE *</label><button type="button" class="pkg-btn" id="pkgBtn" aria-expanded="false" onclick="togglePackageList()"><span id="pkgBtnText">Select Package</span><span>▾</span></button><div class="pkg-list" id="pkgList"><button type="button" class="pkg-option" onclick="choosePackage('magnate','Magnate Plan — ₦9,500',this)"><span><b>Magnate Plan</b><small>Registration Fee</small></span><strong>₦9,500</strong></button><button type="button" class="pkg-option" onclick="choosePackage('tycoon','Tycoon Plan — ₦16,500',this)"><span><b>Tycoon Plan <span class="pkg-tag">MOST POPULAR</span></b><small>Registration Fee</small></span><strong>₦16,500</strong></button></div><input type="hidden" id="selectedPackage" name="package" value=""></div>
+<div class="form-section-title" style="margin-top:30px"><span>02</span> Account security</div>
+<div class="row2"><div class="field"><label for="password">PASSWORD *</label><input id="password" name="password" type="password" placeholder="Create a password" minlength="8" autocomplete="new-password" required><p class="password-hint">Use at least 8 characters.</p></div><div class="field"><label for="confirmPassword">CONFIRM PASSWORD *</label><input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repeat password" minlength="8" autocomplete="new-password" required></div></div>
+<label class="check"><input type="checkbox" id="agree" required><span>I confirm that the information provided is accurate and agree to the applicable <a href="terms.html">programme terms</a>.</span></label>
+<div id="formMessage" class="msg" role="status" aria-live="polite"></div>
+<!-- CHANGED: Continue to Payment -->
+<button type="submit" class="btn btn-purple" id="submitBtn">Continue to Payment →</button>
+<div class="divider">OR</div>
+<p class="login-link">Already have an account? <a href="login.html">Sign in here →</a></p>
+</form></section></div></main>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Impactra. All rights reserved.</span><span>Community • Support • Opportunities</span></div></div></footer>
+<script>
+function toggleDrawer(){const d=document.getElementById('drawer'),o=document.getElementById('drawerOverlay'),b=document.querySelector('.menu-btn'),open=d.classList.contains('show');d.classList.toggle('show',!open);o.classList.toggle('show',!open);b.setAttribute('aria-expanded',String(!open));document.body.classList.toggle('no-scroll',!open)}
+function closeDrawer(){document.getElementById('drawer').classList.remove('show');document.getElementById('drawerOverlay').classList.remove('show');document.querySelector('.menu-btn').setAttribute('aria-expanded','false');document.body.classList.remove('no-scroll')}
+function togglePackageList(){const l=document.getElementById('pkgList'),b=document.getElementById('pkgBtn');const open=l.classList.toggle('show');b.setAttribute('aria-expanded',String(open))}
+function choosePackage(v,label,btn){document.getElementById('selectedPackage').value=v;document.getElementById('pkgBtnText').textContent=label;document.getElementById('pkgBtn').classList.add('selected');document.getElementById('pkgList').classList.remove('show');document.querySelectorAll('.pkg-option').forEach(o=>o.classList.remove('active'));btn.classList.add('active')}
+function showMsg(t,type){const m=document.getElementById('formMessage');m.textContent=t;m.className='msg show '+type}
+function submitRegister(e){
+  e.preventDefault();
+  const pkg=document.getElementById('selectedPackage').value;
+  const name=document.getElementById('fullName').value.trim();
+  const username=document.getElementById('username').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const state=document.getElementById('state').value;
+  const password=document.getElementById('password').value;
+  const confirm=document.getElementById('confirmPassword').value;
+  const agree=document.getElementById('agree').checked;
+  if(!name||!username||!phone||!email||!state){showMsg('Please complete all required fields.','error');return}
+  if(!pkg){showMsg('Please select your preferred package.','error');return}
+  if(username.length<3){showMsg('Your username must contain at least 3 characters.','error');return}
+  if(password.length<8){showMsg('Your password must contain at least 8 characters.','error');return}
+  if(password!==confirm){showMsg('Your passwords do not match. Please check and try again.','error');return}
+  if(!agree){showMsg('Please agree to the programme terms before continuing.','error');return}
+  // SAVE + GO STRAIGHT TO PAYMENT
+  const amount = pkg==='tycoon' ? 16500 : 9500;
+  const pkgLabel = pkg==='tycoon' ? 'Tycoon Plan' : 'Magnate Plan';
+  localStorage.setItem('impactra_name', name);
+  localStorage.setItem('impactra_username', username);
+  localStorage.setItem('impactra_phone', phone);
+  localStorage.setItem('impactra_email', email);
+  localStorage.setItem('impactra_state', state);
+  localStorage.setItem('impactra_package', pkg);
+  localStorage.setItem('impactra_package_label', pkgLabel);
+  localStorage.setItem('impactra_package_amount', amount);
+  window.location.href = 'payment.html?package='+pkg+'&amount='+amount;
+}
+document.querySelectorAll('.drawer a').forEach(l=>l.addEventListener('click',closeDrawer));
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();document.getElementById('pkgList').classList.remove('show')}});
+document.addEventListener('click',function(e){if(!e.target.closest('.pkg-btn')&&!e.target.closest('.pkg-list')){document.getElementById('pkgList').classList.remove('show')}});
+</script>
+</body>
+</html>

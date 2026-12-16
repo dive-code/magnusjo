@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120b20">
+<meta name="description" content="Complete your Impactra registration payment.">
+<title>Payment | Impactra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120b20;--panel:#211438;--purple:#7c3aed;--purple-dark:#5b21b6;--gold:#ffc857;--white:#fff;--border:rgba(190,160,230,.16);--muted:#778094;--shadow:0 24px 70px rgba(0,0,0,.28)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(255,200,87,.7);outline-offset:3px}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(18,11,32,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-inner{height:72px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:900;letter-spacing:-.7px}
+.logo-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#ffc857,#f5a623);color:#241331;font-size:21px}
+.back-link{display:inline-flex;align-items:center;gap:7px;color:#c8bdd9;font-size:12px;font-weight:750}
+.back-link:hover{color:var(--gold)}
+.wrap{position:relative;flex:1;padding:55px 0 70px;overflow:hidden;isolation:isolate}
+.wrap::before,.wrap::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(110px);pointer-events:none;opacity:.15;z-index:-1}
+.wrap::before{background:#7c3aed;top:-180px;left:-180px}
+.wrap::after{background:#b7791f;right:-180px;bottom:-100px}
+.page-heading{text-align:center;max-width:510px;margin:0 auto 27px}
+.page-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid rgba(255,200,87,.25);background:rgba(255,200,87,.08);color:var(--gold);border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:13px}
+.page-heading h1{font-size:30px;line-height:1.25;letter-spacing:-1px;font-weight:850;margin-bottom:9px}
+.page-heading p{color:#b8acc9;font-size:12px;line-height:1.8}
+.payment-card{width:100%;max-width:590px;margin:auto;background:#fff;color:#171123;border-radius:21px;padding:32px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8)}
+.card-heading{display:flex;align-items:center;gap:13px;padding-bottom:21px;border-bottom:1px solid #eeeaf3;margin-bottom:21px}
+.card-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:13px;background:#f3eafa;color:#6d28d9;font-size:21px;flex-shrink:0}
+.card-heading h2{font-size:19px;font-weight:850;letter-spacing:-.5px}
+.card-heading p{color:#858091;font-size:11px;margin-top:3px}
+.summary{background:linear-gradient(135deg,#faf5ff,#f5edff);border:1px solid #e9dff4;border-radius:15px;padding:19px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.summary-label{font-size:10px;color:#81748e;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.summary b{display:block;font-size:16px;color:#241331;letter-spacing:-.3px}
+.summary small{display:block;color:#777181;font-size:10px;margin-top:4px}
+.summary strong{font-size:25px;letter-spacing:-1px;color:#5b21b6;white-space:nowrap}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.section-heading h3{font-size:12px;font-weight:850;color:#30223e}
+.section-heading span{font-size:9px;color:#9a91a5}
+.details{background:#fff;border:1px solid #e9e4ef;border-radius:13px;padding:16px;margin-bottom:19px}
+.details-row{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:10px 0;border-bottom:1px solid #f0edf3;font-size:11px}
+.details-row:first-child{padding-top:3px}
+.details-row:last-child{border-bottom:0;padding-bottom:3px}
+.details-row span{color:#777181}
+.details-row b{color:#30223e;text-align:right;font-weight:750;overflow-wrap:anywhere;max-width:65%}
+.acc{background:#faf8fc;border:1px solid #e9dff4;border-radius:13px;padding:17px;margin-top:20px}
+.acc-heading{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.acc-icon{width:32px;height:32px;display:grid;place-items:center;background:#f0e6fb;color:#6d28d9;border-radius:9px;font-size:15px}
+.acc-heading h3{font-size:13px;font-weight:850;color:#30223e}
+.acc-heading p{font-size:10px;color:#8b8495;margin-top:1px}
+.acc-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed #e5dbea;font-size:11px}
+.acc-row:last-child{border-bottom:0}
+.acc-row > span{color:#777181;flex-shrink:0}
+.acc-value{display:flex;align-items:center;justify-content:flex-end;gap:8px;text-align:right;color:#30223e;font-weight:750;overflow-wrap:anywhere}
+.copy{border:0;background:#211438;color:#fff;padding:7px 10px;border-radius:7px;font-size:10px;font-weight:800;flex-shrink:0}
+.copy:hover{background:#5b21b6}
+.amount-value{color:#5b21b6;font-size:13px;font-weight:900}
+.btn{width:100%;border:0;border-radius:11px;padding:16px;font-size:12px;font-weight:850;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:9px;transition:.2s}
+.btn-telegram{background:#229ED9;color:#fff;box-shadow:0 7px 18px rgba(34,158,217,.16)}
+.btn-telegram:hover{background:#168bc2;transform:translateY(-1px)}
+.msg{display:none;padding:12px 13px;border-radius:9px;font-size:11px;line-height:1.7;margin-top:15px}
+.msg.show{display:block}
+.msg.success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.msg.error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.note{background:#faf8fc;border:1px solid #eee8f4;border-radius:11px;padding:14px;margin-top:17px}
+.note h4{font-size:10px;font-weight:850;color:#49325f;margin-bottom:8px}
+.note ol{padding-left:17px;color:#777181;font-size:10px;line-height:1.9}
+.footer{padding:22px 0;text-align:center;color:#81748e;font-size:10px;border-top:1px solid var(--border);background:#0c0715}
+@media(max-width:600px){.container{width:calc(100% - 30px)}.wrap{padding:38px 0 50px}.page-heading{margin-bottom:22px}.page-heading h1{font-size:26px}.payment-card{padding:25px 19px;border-radius:17px}.summary{padding:16px}.summary strong{font-size:22px}.details,.acc{padding:14px}}
+@media(max-width:370px){.summary{align-items:flex-start;flex-direction:column}.summary strong{font-size:25px}.acc-row{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">◈</span>Impactra</a>
+    <a href="register.html" class="back-link">← Back to Registration</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="container">
+    <div class="page-heading">
+      <span class="page-tag">◈ Payment Centre</span>
+      <h1>Complete Your Payment</h1>
+      <p>Review your registration details and payment information carefully before proceeding.</p>
+    </div>
+    <section class="payment-card">
+      <div class="card-heading">
+        <div class="card-icon">◈</div>
+        <div><h2>Registration Payment</h2><p>Review your selected package and payment details.</p></div>
+      </div>
+      <div class="summary">
+        <div><div class="summary-label">Selected Package</div><b id="pkgName">Magnate Plan</b><small>One-time registration fee • <span id="userName">Member</span></small></div>
+        <strong id="pkgAmount">₦9,500</strong>
+      </div>
+      <div class="section-heading"><h3>Your Registration Details</h3><span>ACCOUNT INFORMATION</span></div>
+      <div class="details">
+        <div class="details-row"><span>Full Name</span><b id="dName">—</b></div>
+        <div class="details-row"><span>Username</span><b id="dUsername">—</b></div>
+        <div class="details-row"><span>Phone Number</span><b id="dPhone">—</b></div>
+        <div class="details-row"><span>Email</span><b id="dEmail">—</b></div>
+        <div class="details-row"><span>Package</span><b id="dPackage">Magnate Plan</b></div>
+      </div>
+      <div class="section-heading"><h3>Payment Information</h3><span>TRANSFER DETAILS</span></div>
+      <div class="acc">
+        <div class="acc-heading"><div class="acc-icon">▤</div><div><h3>Bank Account Details</h3><p>Use the details below to make your payment.</p></div></div>
+        <div class="acc-row"><span>Bank / Wallet</span><div class="acc-value">Moniepoint</div></div>
+        <div class="acc-row"><span>Account Name</span><div class="acc-value">Aniekan Joseph</div></div>
+        <div class="acc-row"><span>Account Number</span><div class="acc-value"><b id="accNumber">6451652949</b><button class="copy" type="button" onclick="copyAcc()">Copy</button></div></div>
+        <div class="acc-row"><span>Amount To Pay</span><div class="amount-value" id="payAmount">₦9,500</div></div>
+      </div>
+      <button class="btn btn-telegram" type="button" onclick="goToTelegram()"><span>I Have Made Payment → Send Proof on Telegram</span></button>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+      <div class="note"><h4>Payment Instructions</h4><ol><li>Review your registration and payment details.</li><li>Transfer the exact amount to the displayed account.</li><li>Tap the Telegram button to open Admin DM.</li><li>Send your payment receipt — Admin will see your details already.</li><li>Account activation follows verified payment confirmation.</li></ol></div>
+    </section>
+  </div>
+</main>
+<footer class="footer">© 2026 Impactra. All rights reserved.</footer>
+<script>
+function getData(){
+  const url=new URLSearchParams(window.location.search);
+  let pkg=url.get('package')||localStorage.getItem('impactra_package')||'magnate';
+  if(pkg!=='tycoon'&&pkg!=='magnate'){pkg='magnate';}
+  const name=url.get('name')||localStorage.getItem('impactra_name')||'';
+  const username=url.get('username')||localStorage.getItem('impactra_username')||'';
+  const phone=url.get('phone')||localStorage.getItem('impactra_phone')||'';
+  const email=url.get('email')||localStorage.getItem('impactra_email')||'';
+  return {pkg,name,username,phone,email};
+}
+const data=getData();
+const amount=data.pkg==='tycoon'?16500:9500;
+const label=data.pkg==='tycoon'?'Tycoon Plan':'Magnate Plan';
+document.getElementById('pkgName').textContent=label;
+document.getElementById('pkgAmount').textContent='₦'+amount.toLocaleString();
+document.getElementById('payAmount').textContent='₦'+amount.toLocaleString();
+document.getElementById('userName').textContent=data.name||'Member';
+document.getElementById('dName').textContent=data.name||'—';
+document.getElementById('dUsername').textContent=data.username||'—';
+document.getElementById('dPhone').textContent=data.phone||'—';
+document.getElementById('dEmail').textContent=data.email||'—';
+document.getElementById('dPackage').textContent=label+' — ₦'+amount.toLocaleString();
+async function copyAcc(){
+  const accountNumber=document.getElementById('accNumber').textContent.trim();
+  if(!accountNumber||accountNumber.includes('Put number')){showMsg('The payment account number has not been configured yet.',false);return;}
+  try{await navigator.clipboard.writeText(accountNumber);showMsg('Account number copied successfully.',true);}catch(error){showMsg('Unable to copy automatically. Please copy the account number manually.',false);}
+}
+function showMsg(text,ok){
+  const message=document.getElementById('msg');
+  message.textContent=text;
+  message.className='msg show '+(ok?'success':'error');
+}
+function goToTelegram(){
+  if(!data.name||!data.username||!data.phone||!data.email){
+    showMsg('Your registration details are missing. Please return to registration and complete the form again.',false);
+    return;
+  }
+  const lines=[
+    'Hello Admin, I have made payment for Impactra.',
+    '',
+    'Full Name: '+data.name,
+    'Username: '+data.username,
+    'Phone Number: '+data.phone,
+    'Email: '+data.email,
+    'Package: '+label,
+    'Amount Paid: ₦'+amount.toLocaleString(),
+    '',
+    'Please confirm and activate my account. I have attached my receipt here.'
+  ];
+  const message=encodeURIComponent(lines.join('\n'));
+  // DIRECT DM TO ADMIN — NOT CHANNEL
+  const telegramUrl='https://t.me/anntalksmoney?text='+message;
+  window.open(telegramUrl,'_blank','noopener,noreferrer');
+}
+</script>
+</body>
+</html>
